@@ -43,6 +43,7 @@
 .bub.pop{animation:bpop .35s cubic-bezier(.2,.9,.3,1.200)}@keyframes bpop{from{transform:scale(.9);opacity:0}}
 .bo{display:flex;gap:8px;margin-top:7px}.bo .ixb{flex:1;padding:0 6px}.play .tx{display:flex;align-items:center;justify-content:center;gap:8px;flex:1}.play .go{flex:1;border-color:#fff}.play .tx:disabled{display:none}
 .skp{position:absolute;z-index:3;left:50%;translate:-50% 0;bottom:calc(92*var(--v));padding:0 26px;background:#fff6df;color:#10264a;border-color:#ffc04d}
+.skp{white-space:nowrap}.skp:has(~.snd){left:27%}.skp.snd{left:67%;background:#ffc04d;border-color:#fff6df}
 /* المؤقّت: الوقت فوق اسم المرحلة */
 .tm .wh{flex:1;display:grid;gap:1px;line-height:1.15}.tm .clk{font-size:28px}.tm .nm6{font-size:16px;white-space:nowrap}.tm .ixb{padding:0 11px}.tm .sq{padding:0}
 .m .tm .wh{flex:1 0 50%}

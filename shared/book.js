@@ -2,7 +2,7 @@
 const $=i=>document.getElementById(i),pg=[...document.querySelectorAll('#book>.page')],stage=$('stage'),book=$('book');
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]),calm=matchMedia('(prefers-reduced-motion:reduce)');
 const by=new Map(pg.map(p=>[+p.dataset.n,p])),nums=[...by.keys()],N=nums[nums.length-1];
-let cur=1,two=false,m=false,zoom=false,busy=null,W=600,H=848,S=1,sound=false;
+let cur=1,two=false,m=false,zoom=false,busy=null,W=600,H=848,S=1,sound=true;
 // العربي: الزوجية يمين والفردية يسار
 const R=n=>n-n%2,L=n=>R(n)+1,P=n=>by.get(n)||null;
 const same=(a,b)=>two?R(a)==R(b):a==b;
@@ -93,12 +93,12 @@ const up=e=>{if(!d||e.pointerId!=d.id)return;const g=d;d=null;document.body.clas
   run(g.k,ok==g.k.fwd?g.k.T:0,Math.max(180,(ok?1-p:p)*(two?800:560)))};
 stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
 stage.addEventListener('click',e=>{if(ate){e.stopPropagation();e.preventDefault();ate=false}},true);
-/* ---- الصوت: حفيف ورق مولّد، مغلق افتراضيًا ---- */
+/* ---- الصوت: حفيف ورق مولّد، مفتوح افتراضيًا ويُحفظ اختيار الإغلاق ---- */
 let ac;function rustle(){if(!sound)return;ac=ac||new AudioContext();ac.resume();const T=.5,b=ac.createBuffer(1,ac.sampleRate*T,ac.sampleRate),x=b.getChannelData(0);let z=0;
   for(let i=0;i<x.length;i++){const u=i/x.length;z=.55*z+.45*(Math.random()*2-1);x[i]=z*(Math.sin(Math.PI*u)**1.5*.5+(u>.72&&u<.8?.9*(1-(u-.72)/.08):0))*(.65+.35*Math.random())}
   const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;f.type='bandpass';f.Q.value=.6;f.frequency.setValueAtTime(1500,ac.currentTime);f.frequency.linearRampToValueAtTime(3800,ac.currentTime+T);g.gain.value=.4;s.connect(f).connect(g).connect(ac.destination);s.start()}
 const setSound=v=>{sound=v;$('sd').setAttribute('aria-pressed',v);try{localStorage.setItem('athar-sound',v?1:0)}catch{}};
-try{sound=localStorage.getItem('athar-sound')=='1'}catch{}$('sd').setAttribute('aria-pressed',sound);$('sd').onclick=()=>{setSound(!sound);rustle()};
+try{sound=localStorage.getItem('athar-sound')!='0'}catch{}$('sd').setAttribute('aria-pressed',sound);$('sd').onclick=()=>{setSound(!sound);rustle()};
 /* ---- التكبير وملء الشاشة ---- */
 $('zm').onclick=()=>{if(busy)return;zoom=!zoom;stage.classList.toggle('z',zoom);$('zm').setAttribute('aria-pressed',zoom);$('zm').setAttribute('aria-label',zoom?'تصغير':'تكبير');fit();stage.scrollTo(0,0);if(zoom)stage.scrollTo(stage.scrollWidth,0)};
 const de=document.documentElement;if(!de.requestFullscreen||!document.fullscreenEnabled)$('fs').hidden=true;
