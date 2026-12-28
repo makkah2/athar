@@ -17,7 +17,7 @@ function fit(){
   m=w<560||(h<480&&w<1000);two=!m&&w>h*1.05&&w>820;
   W=m?Math.min(w,620):600;H=m?Math.min(h,W*2.1):848;
   const bw=two?2*W:W;S=m?1:Math.min((w-(two?48:16))/bw,(h-24)/H);if(zoom&&!m)S=Math.max(S*1.7,1.15);
-  book.style.setProperty('--pw',W+'px');book.style.setProperty('--ph',H+'px');book.style.width=bw+'px';
+  book.style.setProperty('--pw',W+'px');book.style.setProperty('--ph',H+'px');book.style.setProperty('--s',S);book.style.width=bw+'px';
   book.classList.toggle('m',m);book.classList.toggle('two',two);
   const x=(w-bw*S)/2,y=(h-H*S)/2;base=[zoom?Math.max(x,0):x,zoom?Math.max(y,0):y];place(zoom?0:shiftOf(cur));
   pg.forEach(p=>p.classList.toggle('rt',two&&p.dataset.n%2==0));$('zm').hidden=m;
@@ -33,6 +33,7 @@ function show(){
   $('pv').disabled=near(cur,-1)===null;$('nx').disabled=near(cur,1)===null;
   $('prog').style.transform=`scaleX(${n[n.length-1]/N})`;
   document.documentElement.style.setProperty('--room',v[0].dataset.room||'#050d20');
+  document.dispatchEvent(new CustomEvent('athar:show',{detail:n}));
   hint();try{history.replaceState(null,'',cur==1?location.pathname+location.search:'#'+n[0])}catch{}
 }
 /* ---- الورقة المنحنية ---- */
@@ -53,7 +54,7 @@ function start(to){ // يجهّز التقليب بين الصفحة الحال�
   k.cl=el('cast l',book);if(two&&k.r)k.cr=el('cast r',book);if(two&&!k.l)k.cl.style.display='none';
   book.append(k.lf.leaf);
   const src=[P(two?L(A):A),two&&P(R(B))];if(m&&src[0]){const y=src[0]._y||0;k.lf.leaf.querySelectorAll('.page').forEach(p=>p.scrollTop=y)}
-  under.style.opacity=0;busy=k;hint();turn(k,k.t);return k}
+  under.style.opacity=0;busy=k;document.dispatchEvent(new CustomEvent('athar:turn'));hint();turn(k,k.t);return k}
 function turn(k,t){
   k.t=t;const th=180*t,bend=Math.sin(Math.PI*t/k.T)*(two?62:78),n=k.lf.n,first=th-bend*.5,stepA=bend/(n-1);
   k.lf.ss.forEach(({s,fu,bu},i)=>{s.style.transform=`rotateY(${i?stepA:first}deg)`;
@@ -114,5 +115,6 @@ $('tx').onclick=()=>toc.close();toc.onclick=e=>{if(e.target==toc)toc.close()};
 /* ---- عمق الغلاف مع حركة المؤشر ---- */
 if(matchMedia('(hover:hover)').matches&&!calm.matches)stage.addEventListener('pointermove',e=>{if(cur!=1||busy)return;book.style.setProperty('--mx',(e.clientX/innerWidth*2-1).toFixed(2));book.style.setProperty('--my',(e.clientY/innerHeight*2-1).toFixed(2))});
 new ResizeObserver(()=>{if(!busy){fit();show();if(toc.open)scaleT()}}).observe(stage);
+document.addEventListener('athar:go',e=>go(e.detail));document.addEventListener('athar:ready',()=>{if(!busy)show()});
 const h=+location.hash.slice(1);if(P(h))cur=h;fit();show();
 }
